@@ -10,7 +10,7 @@
 
 # Software classification
 
-# Road-map
+# Scope of this semester project
 
 # Methodology
 
@@ -35,3 +35,5 @@
 1. [2016 Internet Threat Security Report | Symantec](https://www.symantec.com/content/dam/symantec/docs/reports/istr-21-2016-en.pdf)
 1. [Cyber Risk Report 2016 - Executive summary | Hewlett Packard](https://hpe-enterpriseforward.com/wp-content/uploads/2016/04/16-HPE-3100-HPECyberRiskReport_ExecutiveSummary.pdf)
 2. [US-CERT, Top 30 Targeted High Risk Vulnerabilities](https://www.us-cert.gov/ncas/alerts/TA15-119A)
+2. [National Vulnerability Databse](https://nvd.nist.gov)
+2. https://www.whitesourcesoftware.com/whitesource-blog/open-source-security-vulnerability/
