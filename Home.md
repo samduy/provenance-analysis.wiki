@@ -1,12 +1,19 @@
 # Motivation
 
-# Vision
+* The threat of unpatched software.
+* The use of open-source software/library in development increases the risk of security bugs.
+* The massive `WannaCry` attack in May of 2017 due to an unpatched bug in Windows OS.
+* The limitation of package manager tools in keeping track of manually installed and other types of softwares (e.g. browser extensions)
+
+=> The need of finding a new way to keep track and maintain the latest status of all the types of software in our system.
+
+# Goal
 
 # The two big challenges
 
 1. With an arbitrary file in the system, how to know exactly the version (and related info: released date,...) of the program/package it belongs to?
 
-2. With a program name (or its file names), how to find information about its latest version on Internet?
+2. With a program name (or its file names), how to find information about its latest version from Internet?
 
 # Software classification
 
