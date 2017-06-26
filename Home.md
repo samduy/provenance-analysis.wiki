@@ -95,7 +95,7 @@ A simple aproach ([S]) for `Challenge-1` is also implemented. Limitation will be
 
 ## Challenge 2: 
 
-### Algorithm [A]: 
+### Algorithm [A]: Search for latest information of a package on GitHub. 
 
 * **Hypothesis**: 
   * H1: A directory basename is _probably_ its repo name on GitHub.
@@ -105,16 +105,24 @@ A simple aproach ([S]) for `Challenge-1` is also implemented. Limitation will be
   * Generic info: User, Repo (package) Name
   * Updated info: Latest Release, Released Date, Latest Commit, Committed Date of the package on GitHub.
 
-1. Set a number of files need to search: `n`. The higher number the relatively more accurate, but slower in processing and so strict that sometime can lose the correct result. We choose `n = 3`.
+1. Set a number of files need to search: `n`. The higher number the relatively more accurate it is, but slower in processing and so strict that sometime can lose the correct result. We choose `n = 3`.
 1. Identify `n` files with the longest file paths in the directory.
 1. For each of the file `i` above (i from 0 to n-1):
     - Use GitHub API to search for the filepath on GitHub.
-    - Return a set of results: R1-i.
-1. If there is any item `r` appear in all R1-i (with i from 0 to n-1), it is our candidate => Put `r` to our candidate list: `R1`.
+    - Return a set of results: R1[i].
+1. If there is any item `r` appear in all R1[i]  (with i from 0 to n-1), it is our candidate => Put `r` to our candidate list: `R1`.
 1. Use GitHub API to search for the repository with the directory basename `d`, we have a set of results: `R2`.
 1. The first item in `R2` that appears in `R1` is the returned repository: `R`.
-1. If no item in `R2` matches with `R1`, all the candidate items in `R1` will be considered returned repository. `R` = `R1`.
+1. If no item in `R2` matches with `R1`, all the candidate items in `R1` will be considered returned repositories. `R` = `R1`.
 1. Use GitHub API to get the latest information of the repository (or all the repositories in the set) `R`.
+
+## Other challenges:
+
+### Challenge 3: Extract package diretory
+
+_With the list of many files and directories, how can I identify which directories and sub-directories belong to the same package and where is the root directory of the package_
+
+#### Algorithm [D]: 
 
 # Implementation
 
