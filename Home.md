@@ -29,13 +29,43 @@ The student needs to identify techniques and heuristics to identify how, from wh
 
 # The two big challenges
 
-1. With an arbitrary file in the system, how to know exactly the version (and related info: released date,...) of the program/package it belongs to?
+## Challenge-1:
 
-2. With a program name (or its file names), how to find information about its latest version from Internet?
+_With an arbitrary file in the system, how to know exactly the version (and related info: e.g., released date,...) of the program/package it belongs to?_
+
+## Challenge-2:
+_With a program name (or its file names), how to find information about its latest version from Internet?_
 
 # Software classification
 
+From this project's perspective, we classify the software in a system into the following categories. With each category, we will have diffrent approaches (techniques and heuristics) in order to tackle the big challenges mentioned above.
+
+| Category  | OS | Type of program | Open/Closed  | How	| From	| Approach [Chall1-Chall2]  |
+| :--- | :---	 | :---	| :---	   | :---	  | :---	| :---	    |
+| 1-1  | Linux	 | Any	| Open	   | Downloaded	  | GitHub	| [S-A]	    |
+| 1-2  | Linux	 | Any	| Open	   | Downloaded	  | Others	| [S-B]	    |
+| 1-3  | Linux	 | Any	| Open	   | Cloned	  | Any		| [S-C]	    |
+| 1-4  | Linux	 | Any	| Closed   | Downloaded	  | Others	| [S-B]	    |
+| 1-5  | Linux	 | ELF	| Open	   | Compiled	  | Local dir	| -	    |
+| 2-1  | Windows | Any	| Open	   | Downloaded	  | GitHub	| -	    |
+| 2-2  | Windows | Any	| Open	   | Downloaded	  | Others	| -	    |
+| 2-3  | Windows | Any	| Open	   | Cloned	  | Any		| -	    |
+| 2-4  | Windows | Any	| Closed   | Downloaded	  | Others	| -	    |
+| 2-5  | Windows | PE 	| Open	   | Compiled	  | Local dir	| -	    |
+
+
+* Notes:
+  * `Others`: Any other wesbites rather than GitHub.
+  * `Local dir`: could be `Downloaded` or `Cloned` from `GitHub` or any `Other` websites.
+  * Example: Browser extensions can fall into category 1-4 (or 2-4).
+  * `S`: Simple approach for `Challenge-1`.
+  * `A, B, C`: Approaches for `Challenge-2`.
+
 # Scope of this semester project
+
+In the duration of this semester project (`2017-SPRING-41`), we focus on some approaches ([A], [B], [C]) to tackle the `Challenge-2` with `Open` source softwares, the operating system is `Linux`. 
+
+A simple aproach ([S]) for `Challenge-1` is also implemented. Limitation will be disussed and some suggestions for improvement will be stated.
 
 # Methodology
 
