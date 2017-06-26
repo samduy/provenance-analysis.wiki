@@ -69,7 +69,29 @@ A simple aproach ([S]) for `Challenge-1` is also implemented. Limitation will be
 
 # Methodology
 
-## Challenge 1:
+## Challenge 1
+
+### Algorithm [S]: Simple way to detect creation date of a program.
+
+* Hypothesis: 
+  * H1: All the files inside program directory has the same creation date.
+  * H2: All the files have been untouched since it was installed to the system. (It means, file's `Modified Date` equals to its `Creation Date`).
+* Input: A directory path
+* Output: A date when the package was created.
+
+1. Choose any file path in the directory. 
+2. Use `stat` command to get its time of data modification (with `%Y` or `%y` parameters).
+
+### Algorithm [Sim]: Improvement of simple way to detect creation date of a program.
+
+* Hypothesis: 
+  * H1: `Creation Date` of a program equal to `Modification Date` of the _vast majority_ of the files in its directory.
+* Input: A directory path
+* Output: A date when the package was created.
+
+1. With every files in the directory, use `stat` command to get its time of data modification (with `%Y` or `%y` parameters).
+2. Sort the files based on its `Modification Date`.
+3. The `Modification Date` of the highest number of files will be returned value.
 
 ## Challenge 2: 
 
