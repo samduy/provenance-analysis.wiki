@@ -73,27 +73,48 @@ A simple aproach ([S]) for `Challenge-1` is also implemented. Limitation will be
 
 ### Algorithm [S]: Simple way to detect creation date of a program.
 
-* Hypothesis: 
+* **Hypothesis**: 
   * H1: All the files inside program directory has the same creation date.
   * H2: All the files have been untouched since it was installed to the system. (It means, file's `Modified Date` equals to its `Creation Date`).
-* Input: A directory path
-* Output: A date when the package was created.
+* **Input**: A directory path
+* **Output**: A date when the package was created.
 
 1. Choose any file path in the directory. 
 2. Use `stat` command to get its time of data modification (with `%Y` or `%y` parameters).
 
 ### Algorithm [Sim]: Improvement of simple way to detect creation date of a program.
 
-* Hypothesis: 
+* **Hypothesis**: 
   * H1: `Creation Date` of a program equal to `Modification Date` of the _vast majority_ of the files in its directory.
-* Input: A directory path
-* Output: A date when the package was created.
+* **Input**: A directory path
+* **Output**: A date when the package was created.
 
 1. With every files in the directory, use `stat` command to get its time of data modification (with `%Y` or `%y` parameters).
 2. Sort the files based on its `Modification Date`.
 3. The `Modification Date` of the highest number of files will be returned value.
 
 ## Challenge 2: 
+
+### Algorithm [A]: 
+
+* **Hypothesis**: 
+  * H1: A directory basename is _probably_ its repo name on GitHub.
+  * H2: The longer file path, the more unique it is to the package.
+* **Input**: A directory path and its files.
+* **Output**: Information from GitHub.
+  * Generic info: User, Repo (package) Name
+  * Updated info: Latest Release, Released Date, Latest Commit, Committed Date of the package on GitHub.
+
+1. Set a number of files need to search: `n`. The higher number the relatively more accurate, but slower in processing and so strict that sometime can lose the correct result. We choose `n = 3`.
+1. Identify `n` files with the longest file paths in the directory.
+1. For each of the file `i` above (i from 0 to n-1):
+    - Use GitHub API to search for the filepath on GitHub.
+    - Return a set of results: R1-i.
+1. If there is any item `r` appear in all R1-i (with i from 0 to n-1), it is our candidate => Put `r` to our candidate list: `R1`.
+1. Use GitHub API to search for the repository with the directory basename `d`, we have a set of results: `R2`.
+1. The first item in `R2` that appears in `R1` is the returned repository: `R`.
+1. If no item in `R2` matches with `R1`, all the candidate items in `R1` will be considered returned repository. `R` = `R1`.
+1. Use GitHub API to get the latest information of the repository (or all the repositories in the set) `R`.
 
 # Implementation
 
