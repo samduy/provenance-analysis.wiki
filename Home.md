@@ -122,7 +122,50 @@ A simple aproach ([S]) for `Challenge-1` is also implemented. Limitation will be
 
 _With the list of many files and directories, how can I identify which directories and sub-directories belong to the same package and where is the root directory of the package_
 
-#### Algorithm [D]: 
+For example, with the list of directories as follows:
+```
+/usr/share/program1
+/usr/share/program2
+/opt/program3/sub-dir31
+/opt/program3/sub-dir32
+/program4/sub-dir41
+/program4/sub-dir42
+```
+
+The expected output should be the list of the root directory of each package.
+```
+/usr/share/program1
+/usr/share/program2
+/opt/program3/
+/program4
+```
+
+#### Algorithm [D]: Extract package directory
+
+* **Hypothesis**: 
+  * H1: The vast majority files of the same package have the same Creation Date.
+  * H2: The directory is not a project under development (it means the user does not frequently modifies its files).
+  * H3: The number of files in the directory is large enough (more than 7).
+* **Input**: A list of directories, sub-directories and files.
+* **Output**: List of package's root directories.
+
+1. Choose a threshold (magic number): `n=7`
+2. For each of the directory `Di` in the list: 
+
+  2.1. Check if it belong to only one or more than one package:
+
+  * Use `stat` command (with `%Y` or `%y` parameter) to get `Modification date` of all its files and sub-directories.
+  * `Sort` and `Uniq` them based on their `Modification Date`
+  * If the number of different unique `Modification Date` is 
+    * Less than `n` => they belong to the same package.
+    * Bigger or equal `n` => they belong to different packages.
+
+  2.2. If `Di` belong to ONE package, check its parent `Pi`. 
+
+  * If `Pi` belongs to MORE THAN ONE package. `Di` is the package directory. Put `Di` to return result `R`.
+  * If `Pi` also belongs to ONE package, both 'Di` and `Pi` are sub-directories of the same package => Check their parent `PPi`. (come back to step 2.1).
+3. `uniq` nd `sort` the returned result `R`.
+
 
 # Implementation
 
