@@ -236,6 +236,13 @@ The expected output should be the list of the root directory of each package.
 * Generate final result:
   * Compare local information vs. internet information to determine status of programs. => [report]
 
+## Expected output result:
+
+### Manual 
+| Path | Name | Source | Updated | Active | Local version | Latest version | 
+| :--- | :--- | :--- | :--- | :--- | :--- |:--- |
+| /path/to/package1 | Package1 | Github | Y | Y | 1.0.2 | 1.0.2 | 
+| /path/to/package2 | Package2 | Others | N | Y | 0.0.2 | 1.0.5 |
 
 # Evaluation
 
