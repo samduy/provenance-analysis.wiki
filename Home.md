@@ -296,7 +296,7 @@ Mark Q =  Number of successfully GitHub acquisition / Total number of ACTUAL pac
 
   * For PIP (python modules): maybe it's better to get information from <pypi.org>.
 
-# Future plan
+<!--# Future plan-->
 
 # References
 1. [2017 Internet Threat Security Report | Symantec](https://www.symantec.com/security-center/threat-report)
