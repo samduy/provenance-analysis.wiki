@@ -296,3 +296,8 @@ Mark Q =  Number of successfully and accurately judgments / Total number of ACTU
 2. https://www.whitesourcesoftware.com/whitesource-blog/open-source-security-vulnerability/
 3. [Quick tips to search Google like an expert](https://blog.hubspot.com/blog/tabid/6307/bid/1264/12-quick-tips-to-search-google-like-an-expert.aspx)
 3. [Google Inside search](https://www.google.com/intl/br/insidesearch/tipstricks/all.html) 
+4. <https://pypi.org>
+5. <https://rpmfind.net>
+5. <https://www.archlinux.org/>
+6. <https://github.com/settings/tokens>
+6. <https://developer.github.com/apps/building-integrations/setting-up-and-registering-oauth-apps/>
