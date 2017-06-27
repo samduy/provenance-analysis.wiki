@@ -257,6 +257,10 @@ One `GitHub acquisition` can be considered `successful` if:
   * It detects correct `user` and `repo` names. *(Or the correct one appears in its returned results)*.
   * It get the latest information accurately. 
 
+```
+Mark A-2 = 1 - (Number of mis-recognized GitHub acquisition / Total number of CORRECTLY RECOGNIZED package directories)
+```
+
 ## Quality of Algorithm-D: Extraction of package directory
 ```
 Mark D-1 = Number of accurately recognized package directories / Total number of ACTUAL package directories
@@ -274,6 +278,12 @@ Mark Q =  Number of successfully and accurately judgments / Total number of ACTU
 ## Result table
 
 # Limitations
+
+* Algorithm [A]: GitHub search
+
+  * May give some confidence on the returned result. The result should be accepted only if it is above some certain level of confidence. If the confidence is very low, the result should be ignored. It helps remove some packages that are not actually open source.
+
+  * For PIP (python modules): maybe it's better to get information from <pypi.org>.
 
 # Future plan
 
