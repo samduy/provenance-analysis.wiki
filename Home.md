@@ -246,6 +246,28 @@ The expected output should be the list of the root directory of each package.
 
 # Evaluation
 
+The program has been tested on several computers in Eurecom's computer labs as well as on private machines. The collected results then have been checked **manually** to see if there is any mistakes (mis-recognized directory name, mis-recognized package information,...). The following aspects have been evaluated.
+
+## Quality of Algorithm-A: Search for latest information of a package on GitHub. 
+```
+Mark A-1 = Number of successfully GitHub acquisition / Total number of GitHub package directories
+```
+
+One `GitHub acquisition` can be considered `successful` if:
+  * It detects correct `user` and `repo` names. *(Or the correct one appears in its returned results)*.
+  * It get the latest information accurately. 
+
+## Quality of Algorithm-D: Extraction of package directory
+```
+Mark D-1 = Number of accurately recognized package directories / Total number of package directories
+```
+
+```
+Mark D-2 = Number of incorrectly recognized package directories / Total number of package directories
+```
+
+## Result table
+
 # Limitations
 
 # Future plan
