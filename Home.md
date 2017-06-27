@@ -9,6 +9,28 @@
 
 # Goal
 
+* Project description
+```
+The goal of this project is to automatically identify the provenance of each
+program installed in a running system. For instance, executables and libraries
+can be part of programs downloaded from the Web, or cloned from github, or
+installed from commercial software.
+The student needs to identify techniques and heuristics to identify how, from
+which source, and which precise version of a software was installed in both Linux
+and Windows systems.
+```
+
+  * **Automatically**: all of the processes should be run without or with the least human interaction. 
+  * **Provenance**:
+    * **How?** `Downloaded` or `Cloned`
+    * **From which source?**: `from Web` or `from GitHub`, or somewhere else.
+    * **Which precise version?**
+  * **Executables and libraries**: type of the program. Other types such as: shell, python, scripts... can also be covered.
+  * **Operating system**: both `Windows` and `Linux`.
+  * **Additional**: 
+    * Which is the **latest version** of a software available on the Internet?
+    * Is the software still `Active` (the development, maintenance still on going)? If the software is `NOT Active`, the developer hasn't updated it for a long time, there is a big possibility it is vulnerable to some security bugs.
+
 # The two big challenges
 
 1. With an arbitrary file in the system, how to know exactly the version (and related info: released date,...) of the program/package it belongs to?
