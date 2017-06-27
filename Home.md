@@ -211,14 +211,33 @@ The expected output should be the list of the root directory of each package.
   * If `Pi` also belongs to ONE package, both 'Di` and `Pi` are sub-directories of the same package => Check their parent `PPi`. (come back to step 2.1).
 3. `uniq` nd `sort` the returned result `R`.
 
-
 # Implementation
 
-# Experiment
+## Input: 
+  * Scan directory: `D`
+  * Interest file types: `T`
+## Output:
+  * List of interesting directories, their package names and their statuses (Updated or not, Active or not, Dates,...)
 
-# Analysis
+## Steps
+* List up all packages managed by APT         => [apt-pkgnames.list]
+  * ==> List up all files managed by APT      => [apt.list]
+    * ==> Filter only specific types `T`      => [apt_sorted.list]
+* List up all packages managed by PIP         => [pip-pkgnames.list]
+  * ==> List up all files managed by PIP      => [pip.list]
+    * ==> Filter only specific types`T`       => [pip_sorted.list]
+* List all files of specific types `T` in `D` => [all_files.list]
+* Filter only `interesting` files: we don't care about the files that already managed by APT or PIP.
+   [all_files.list] - ([apt_sorted.list] + [pip_sorted.list])             => [interesting.list]
+* Extract `interesting` directories by applying [Algorithm-D].            => [interesting_dirs.list]
+* For each interesting directory:
+  * Get its local information (by applying [Algorithm-S]                  => [program_info.dat]
+  * Get its latest information (by applying [Algorithm-A]                 => [internet_info.dat]
+* Generate final result:
+  * Compare local information vs. internet information to determine status of programs. => [report]
 
-# Achievement
+
+# Evaluation
 
 # Limitations
 
