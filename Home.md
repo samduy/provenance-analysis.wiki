@@ -152,6 +152,15 @@ Download Burp Suite Free Edition_. Burp Suite Free Edition v1.7.23. Latest Stabl
 Get new version of CCleaner. Cleans ... CCleaner Latest version 5.30.6065 ... CCleaner is the most well known PC cleaning, Windows based software program .
 ```
 
+### Algorithm [C]: Get the latest information by `git` command. 
+
+* **Hypothesis**: No hypothesis, this is the most accurate method. (But it's limited to only cloned directories).
+* **Input**: A directory path to scan.
+* **Output**: All of cloned packages and their latest information: Latest Release, Released Date, Latest Commit, Committed Date.
+1. Scan for all `.git` directories inside provided path.
+2. For each returned result, update the local git database to latest one from internet: `git fetch -tq > /dev/null`
+3. Extract all information we need from `.git/refs/`.
+
 ## Other challenges:
 
 ### Challenge 3: Extract package directory
