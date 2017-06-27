@@ -260,6 +260,12 @@ One `GitHub acquisition` can be considered `successful` if:
 ```
 Mark A-2 = 1 - (Number of mis-recognized GitHub acquisition / Total number of CORRECTLY RECOGNIZED package directories)
 ```
+### Result
+| # | PC    | Total | Total GitHub only | Accurate | Wrong | Mark A-1 | Mark A-2 |
+| :-- |  :-- |  :-- |  :-- |  :-- |  :-- |  :-- |  :-- | 
+| 1 | apila | 16            | 6              | 4       | 11    | 67%        | 31%      |
+| 2 | diableret| 109         | 86              | 26      | 83    | 30%        | 24%      |
+| 3 | glacier| 9           | 1               | 1       | 0     | 100%        | 100%     |
 
 ## Quality of Algorithm-D: Extraction of package directory
 ```
@@ -272,8 +278,8 @@ Mark D-2 = 1 - (Number of incorrectly recognized package directories / Total num
 | # | PC    | Total ACTUAL | Total RECOGNIZED | Accurate | Wrong | Mark D-1 | Mark D-2 |
 | :-- |  :-- |  :-- |  :-- |  :-- |  :-- |  :-- |  :-- | 
 | 1 | apila | -            | 38               | 16       | 22    | -        | 42%      |
-| 2 | diableret| -            | 185               | 129       | 56    | -        | 70%      |
-| 3 | glacier| -            | 11               | 11       | 0    | -        | 100%      |
+| 2 | diableret| -         | 185              | 129      | 56    | -        | 70%      |
+| 3 | glacier| -           | 11               | 11       | 0     | -        | 100%     |
 
 ## Total quality of the project
 ```
