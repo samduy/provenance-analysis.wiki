@@ -259,11 +259,16 @@ One `GitHub acquisition` can be considered `successful` if:
 
 ## Quality of Algorithm-D: Extraction of package directory
 ```
-Mark D-1 = Number of accurately recognized package directories / Total number of package directories
+Mark D-1 = Number of accurately recognized package directories / Total number of ACTUAL package directories
 ```
 
 ```
-Mark D-2 = Number of incorrectly recognized package directories / Total number of package directories
+Mark D-2 = 1 - (Number of incorrectly recognized package directories / Total number of RECOGNIZED package directories)
+```
+
+## Total quality of the project
+```
+Mark Q =  Number of successfully and accurately judgments / Total number of ACTUAL package directories
 ```
 
 ## Result table
