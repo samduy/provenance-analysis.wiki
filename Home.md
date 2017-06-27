@@ -265,23 +265,26 @@ Mark A-2 = 1 - (Number of mis-recognized GitHub acquisition / Total number of CO
 ```
 Mark D-1 = Number of accurately recognized package directories / Total number of ACTUAL package directories
 ```
-
 ```
 Mark D-2 = 1 - (Number of incorrectly recognized package directories / Total number of RECOGNIZED package directories)
 ```
+### Result
+| # | PC    | Total ACTUAL | Total RECOGNIZED | Accurate | Wrong | Mark D-1 | Mark D-2 |
+| :-- |  :-- |  :-- |  :-- |  :-- |  :-- |  :-- |  :-- | 
+| 1 | apila | -            | 38               | 16       | 22    | -        | 42%      |
+| 2 | diableret| -            | 185               | 129       | 56    | -        | 70%      |
+| 3 | glacier| -            | 11               | 11       | 0    | -        | 100%      |
 
 ## Total quality of the project
 ```
-Mark Q =  Number of successfully and accurately judgments / Total number of ACTUAL package directories
+Mark Q =  Number of successfully GitHub acquisition / Total number of ACTUAL package directories
 ```
-
-## Result table
 
 # Limitations
 
 * Algorithm [A]: GitHub search
 
-  * May give some confidence on the returned result. The result should be accepted only if it is above some certain level of confidence. If the confidence is very low, the result should be ignored. It helps remove some packages that are not actually open source.
+  * May give some confidence on the returned result. The result should be accepted only if it is above some certain level of confidence. If the confidence is very low, the result should be ignored. It helps remove some packages that are not actually open source. One of the good candidate can be: the `star` property of the repo on GitHub.
 
   * For PIP (python modules): maybe it's better to get information from <pypi.org>.
 
