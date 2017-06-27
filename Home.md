@@ -71,7 +71,7 @@ A simple aproach ([S]) for `Challenge-1` is also implemented. Limitation will be
 
 ## Challenge 1
 
-### Algorithm [S]: Simple way to detect creation date of a program.
+#### Algorithm [S]: Simple way to detect creation date of a program.
 
 * **Hypothesis**: 
   * H1: All the files inside program directory has the same creation date.
@@ -116,9 +116,45 @@ A simple aproach ([S]) for `Challenge-1` is also implemented. Limitation will be
 1. If no item in `R2` matches with `R1`, all the candidate items in `R1` will be considered returned repositories. `R` = `R1`.
 1. Use GitHub API to get the latest information of the repository (or all the repositories in the set) `R`.
 
+### Algorithm [B]: Search for latest information of a package on Google. 
+
+Some techniques for advanced search with Google are investigated. However no actual algorithm has been implemented yet in this phase. The idea is: by utilizing specific query, the desired information (such as: Latest information, Released date,...) will be printed out directly on the Google result page.
+
+1. All in text or In text
+```
+allintext:skype latest version 2017
+skype intext:latest version 2017
+```
+2. All in title or In title
+```
+allintitle:skype latest version 2017
+skype intitle:latest version 2017
+```
+3. File type and combine multiple options
+```
+firefox download filetype:zip OR filetype:tar OR filetype:bz2
+```
+4. Specific website
+```
+freeradius server latest version download site:sourceforge.net
+```
+5. Some combination examples:
+```
+burp suite intext:latest version release intitle:download
+ccleaner windows 32 intext:"latest version" intitle:version
+```
+
+Results:
+```
+Download Burp Suite Free Edition_. Burp Suite Free Edition v1.7.23. Latest Stable. Released 22 May 2017 | v1.7.23 Release notes. Download ...
+```
+```
+Get new version of CCleaner. Cleans ... CCleaner Latest version 5.30.6065 ... CCleaner is the most well known PC cleaning, Windows based software program .
+```
+
 ## Other challenges:
 
-### Challenge 3: Extract package diretory
+### Challenge 3: Extract package directory
 
 _With the list of many files and directories, how can I identify which directories and sub-directories belong to the same package and where is the root directory of the package_
 
@@ -186,3 +222,5 @@ The expected output should be the list of the root directory of each package.
 2. [US-CERT, Top 30 Targeted High Risk Vulnerabilities](https://www.us-cert.gov/ncas/alerts/TA15-119A)
 2. [National Vulnerability Databse](https://nvd.nist.gov)
 2. https://www.whitesourcesoftware.com/whitesource-blog/open-source-security-vulnerability/
+3. [Quick tips to search Google like an expert](https://blog.hubspot.com/blog/tabid/6307/bid/1264/12-quick-tips-to-search-google-like-an-expert.aspx)
+3. [Google Inside search](https://www.google.com/intl/br/insidesearch/tipstricks/all.html) 
